@@ -1,0 +1,108 @@
+{
+  "info": {
+    "name": "contactship-mini",
+    "_postman_id": "c6f0b2c1-2b6a-4a8e-9d5a-collection",
+    "description": "Colección de endpoints para contactship-mini: leads, sync y IA.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "apiKey", "value": "}_batM%z8;~ElRU~Un" },
+    { "key": "leadId", "value": "REEMPLAZAR_ID" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/", "host": ["{{baseUrl}}"], "path": [""] }
+      }
+    },
+    {
+      "name": "Leads",
+      "item": [
+        {
+          "name": "Create Lead (alias /create-lead)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-api-key", "value": "{{apiKey}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo@example.com\",\n  \"firstName\": \"Demo\",\n  \"lastName\": \"User\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/create-lead", "host": ["{{baseUrl}}"], "path": ["create-lead"] }
+          }
+        },
+        {
+          "name": "Create Lead (POST /leads)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-api-key", "value": "{{apiKey}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo2@example.com\",\n  \"firstName\": \"Demo2\",\n  \"lastName\": \"User\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/leads", "host": ["{{baseUrl}}"], "path": ["leads"] }
+          }
+        },
+        {
+          "name": "List Leads (GET /leads)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/leads?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["leads"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Lead By Id (GET /leads/:id)",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "x-api-key", "value": "{{apiKey}}" } ],
+            "url": { "raw": "{{baseUrl}}/leads/{{leadId}}", "host": ["{{baseUrl}}"], "path": ["leads", "{{leadId}}"] }
+          }
+        },
+        {
+          "name": "Summarize Lead (POST /leads/:id/summarize)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "x-api-key", "value": "{{apiKey}}" } ],
+            "url": { "raw": "{{baseUrl}}/leads/{{leadId}}/summarize", "host": ["{{baseUrl}}"], "path": ["leads", "{{leadId}}", "summarize"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sync",
+      "item": [
+        {
+          "name": "Sync Randomuser (POST /sync/randomuser)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "x-api-key", "value": "{{apiKey}}" } ],
+            "url": {
+              "raw": "{{baseUrl}}/sync/randomuser?results=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["sync", "randomuser"],
+              "query": [ { "key": "results", "value": "10" } ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
